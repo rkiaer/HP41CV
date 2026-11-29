@@ -1,0 +1,724 @@
+{
+  "name": "TI-59",
+  "units": "mm",
+  "size": [
+    81,
+    162
+  ],
+  "corner_radius": 4,
+  "panel": [
+    4,
+    47,
+    73,
+    105
+  ],
+  "display": {
+    "bezel": [
+      4,
+      4,
+      73,
+      25
+    ],
+    "glass": [
+      10,
+      15,
+      61,
+      10
+    ],
+    "digits": 12,
+    "segments": 7
+  },
+  "colors": {
+    "body": "#292724",
+    "edge": "#121210",
+    "panel": "#36342e",
+    "trim": "#d1c39b",
+    "key_top": "#48453b",
+    "key_face": "#171914",
+    "key_text": "#f1e8ca",
+    "secondary": "#e3d7ae",
+    "alpha": "#e3d7ae",
+    "lcd": "#260e0e",
+    "ink": "#ff4837",
+    "accent": "#e9b64e",
+    "light": "#e9e0c6"
+  },
+  "keys": [
+    {
+      "rect": [
+        10.0,
+        53.0,
+        9.3,
+        6.5
+      ],
+      "main": "A",
+      "upper": "A′",
+      "action": "CALL A",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        23.2,
+        53.0,
+        9.3,
+        6.5
+      ],
+      "main": "B",
+      "upper": "B′",
+      "action": "CALL B",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        36.4,
+        53.0,
+        9.3,
+        6.5
+      ],
+      "main": "C",
+      "upper": "C′",
+      "action": "CALL C",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        49.6,
+        53.0,
+        9.3,
+        6.5
+      ],
+      "main": "D",
+      "upper": "D′",
+      "action": "CALL D",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        62.8,
+        53.0,
+        9.3,
+        6.5
+      ],
+      "main": "E",
+      "upper": "E′",
+      "action": "CALL E",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        10.0,
+        64.4,
+        9.3,
+        6.5
+      ],
+      "main": "2nd",
+      "upper": "",
+      "action": "SHIFT",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        23.2,
+        64.4,
+        9.3,
+        6.5
+      ],
+      "main": "INV",
+      "upper": "",
+      "action": "INV",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        36.4,
+        64.4,
+        9.3,
+        6.5
+      ],
+      "main": "lnx",
+      "upper": "log",
+      "action": "LN",
+      "shift": "LOG",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        49.6,
+        64.4,
+        9.3,
+        6.5
+      ],
+      "main": "CE",
+      "upper": "CP",
+      "action": "CE",
+      "shift": "CP",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        62.8,
+        64.4,
+        9.3,
+        6.5
+      ],
+      "main": "CLR",
+      "upper": "",
+      "action": "CLR",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        10.0,
+        75.8,
+        9.3,
+        6.5
+      ],
+      "main": "LRN",
+      "upper": "Pgm",
+      "action": "RECORD",
+      "shift": "PGM",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        23.2,
+        75.8,
+        9.3,
+        6.5
+      ],
+      "main": "x⇄t",
+      "upper": "P→R",
+      "action": "X<>T",
+      "shift": "P->R",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        36.4,
+        75.8,
+        9.3,
+        6.5
+      ],
+      "main": "x^2",
+      "upper": "sin",
+      "action": "SQR",
+      "shift": "SIN",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        49.6,
+        75.8,
+        9.3,
+        6.5
+      ],
+      "main": "√x",
+      "upper": "cos",
+      "action": "SQRT",
+      "shift": "COS",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        62.8,
+        75.8,
+        9.3,
+        6.5
+      ],
+      "main": "1/x",
+      "upper": "tan",
+      "action": "1/X",
+      "shift": "TAN",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        10.0,
+        87.2,
+        9.3,
+        6.5
+      ],
+      "main": "SST",
+      "upper": "Ins",
+      "action": "SST",
+      "shift": "INS",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        23.2,
+        87.2,
+        9.3,
+        6.5
+      ],
+      "main": "STO",
+      "upper": "CMs",
+      "action": "STO",
+      "shift": "CMS",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        36.4,
+        87.2,
+        9.3,
+        6.5
+      ],
+      "main": "RCL",
+      "upper": "Exc",
+      "action": "RCL",
+      "shift": "EXC",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        49.6,
+        87.2,
+        9.3,
+        6.5
+      ],
+      "main": "SUM",
+      "upper": "Prd",
+      "action": "SUM",
+      "shift": "PRD",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        62.8,
+        87.2,
+        9.3,
+        6.5
+      ],
+      "main": "y^x",
+      "upper": "Ind",
+      "action": "^",
+      "shift": "IND",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        10.0,
+        98.6,
+        9.3,
+        6.5
+      ],
+      "main": "BST",
+      "upper": "Del",
+      "action": "BST",
+      "shift": "DEL",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        23.2,
+        98.6,
+        9.3,
+        6.5
+      ],
+      "main": "EE",
+      "upper": "Eng",
+      "action": "EE",
+      "shift": "ENG",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        36.4,
+        98.6,
+        9.3,
+        6.5
+      ],
+      "main": "(",
+      "upper": "Fix",
+      "action": "(",
+      "shift": "FIX",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        49.6,
+        98.6,
+        9.3,
+        6.5
+      ],
+      "main": ")",
+      "upper": "Int",
+      "action": ")",
+      "shift": "INT",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        62.8,
+        98.6,
+        9.3,
+        6.5
+      ],
+      "main": "÷",
+      "upper": "|x|",
+      "action": "/",
+      "shift": "ABS",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        10.0,
+        110.0,
+        9.3,
+        6.5
+      ],
+      "main": "GTO",
+      "upper": "Pause",
+      "action": "GTO",
+      "shift": "PAUSE",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.2,
+        110.0,
+        10.3,
+        6.5
+      ],
+      "main": "7",
+      "upper": "x=t",
+      "action": "7",
+      "shift": "X=T?",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        35.4,
+        110.0,
+        10.3,
+        6.5
+      ],
+      "main": "8",
+      "upper": "Nop",
+      "action": "8",
+      "shift": "NOP",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        48.6,
+        110.0,
+        10.3,
+        6.5
+      ],
+      "main": "9",
+      "upper": "Op",
+      "action": "9",
+      "shift": "OP",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        62.8,
+        110.0,
+        9.3,
+        6.5
+      ],
+      "main": "×",
+      "upper": "Deg",
+      "action": "*",
+      "shift": "DEG",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        10.0,
+        121.4,
+        9.3,
+        6.5
+      ],
+      "main": "SBR",
+      "upper": "Lbl",
+      "action": "SBR",
+      "shift": "LBL",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.2,
+        121.4,
+        10.3,
+        6.5
+      ],
+      "main": "4",
+      "upper": "x≥t",
+      "action": "4",
+      "shift": "X>=T?",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        35.4,
+        121.4,
+        10.3,
+        6.5
+      ],
+      "main": "5",
+      "upper": "Σ+",
+      "action": "5",
+      "shift": "SIGMA+",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        48.6,
+        121.4,
+        10.3,
+        6.5
+      ],
+      "main": "6",
+      "upper": "x̄",
+      "action": "6",
+      "shift": "MEAN",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        62.8,
+        121.4,
+        9.3,
+        6.5
+      ],
+      "main": "−",
+      "upper": "Rad",
+      "action": "-",
+      "shift": "RAD",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        10.0,
+        132.8,
+        9.3,
+        6.5
+      ],
+      "main": "RST",
+      "upper": "St flg",
+      "action": "RST",
+      "shift": "ST FLAG",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.2,
+        132.8,
+        10.3,
+        6.5
+      ],
+      "main": "1",
+      "upper": "If flg",
+      "action": "1",
+      "shift": "IF FLAG",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        35.4,
+        132.8,
+        10.3,
+        6.5
+      ],
+      "main": "2",
+      "upper": "D.MS",
+      "action": "2",
+      "shift": "DMS",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        48.6,
+        132.8,
+        10.3,
+        6.5
+      ],
+      "main": "3",
+      "upper": "π",
+      "action": "3",
+      "shift": "PI",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        62.8,
+        132.8,
+        9.3,
+        6.5
+      ],
+      "main": "+",
+      "upper": "Grad",
+      "action": "+",
+      "shift": "GRAD",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        10.0,
+        144.2,
+        9.3,
+        6.5
+      ],
+      "main": "R/S",
+      "upper": "Write",
+      "action": "RUN",
+      "shift": "WRITE",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.2,
+        144.2,
+        10.3,
+        6.5
+      ],
+      "main": "0",
+      "upper": "Dsz",
+      "action": "0",
+      "shift": "DSZ",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        35.4,
+        144.2,
+        10.3,
+        6.5
+      ],
+      "main": "·",
+      "upper": "Adv",
+      "action": ".",
+      "shift": "ADV",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        48.6,
+        144.2,
+        10.3,
+        6.5
+      ],
+      "main": "+/−",
+      "upper": "Prt",
+      "action": "+/-",
+      "shift": "PRT",
+      "lower": "",
+      "alpha": "",
+      "style": "light"
+    },
+    {
+      "rect": [
+        62.8,
+        144.2,
+        9.3,
+        6.5
+      ],
+      "main": "=",
+      "upper": "List",
+      "action": "=",
+      "shift": "LIST",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    }
+  ]
+}
+

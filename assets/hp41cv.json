@@ -1,0 +1,633 @@
+{
+  "name": "HP-41CV",
+  "units": "mm",
+  "size": [
+    79,
+    144
+  ],
+  "corner_radius": 3.2,
+  "panel": [
+    5.7,
+    38,
+    67.6,
+    101.5
+  ],
+  "display": {
+    "bezel": [
+      3.2,
+      5.4,
+      72.6,
+      15.6
+    ],
+    "glass": [
+      5.2,
+      7.1,
+      68.6,
+      11.4
+    ],
+    "digits": 12,
+    "segments": 14
+  },
+  "colors": {
+    "body": "#222320",
+    "edge": "#111210",
+    "panel": "#292a27",
+    "trim": "#c8aa64",
+    "key_top": "#30312f",
+    "key_face": "#121412",
+    "key_text": "#f4f0df",
+    "secondary": "#d6b449",
+    "alpha": "#70b9d9",
+    "lcd": "#bac5a7",
+    "ink": "#283025",
+    "accent": "#f4b91f",
+    "light": "#e8e1c7"
+  },
+  "keys": [
+    {
+      "rect": [
+        4.5,
+        25,
+        12.7,
+        5.4
+      ],
+      "main": "ON",
+      "upper": "",
+      "action": "POWER",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "mode"
+    },
+    {
+      "rect": [
+        18.2,
+        25,
+        14,
+        5.4
+      ],
+      "main": "USER",
+      "upper": "",
+      "action": "USER",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "mode"
+    },
+    {
+      "rect": [
+        47.7,
+        25,
+        13.7,
+        5.4
+      ],
+      "main": "PRGM",
+      "upper": "",
+      "action": "RECORD",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "mode"
+    },
+    {
+      "rect": [
+        62.1,
+        25,
+        12.6,
+        5.4
+      ],
+      "main": "ALPHA",
+      "upper": "",
+      "action": "ALPHA",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "mode"
+    },
+    {
+      "rect": [
+        9.7,
+        42.0,
+        9.5,
+        8
+      ],
+      "main": "Σ+",
+      "upper": "Σ−",
+      "action": "SIGMA+",
+      "shift": "SIGMA-",
+      "lower": "A",
+      "alpha": "A",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.4,
+        42.0,
+        9.5,
+        8
+      ],
+      "main": "1/x",
+      "upper": "y^x",
+      "action": "1/X",
+      "shift": "^",
+      "lower": "B",
+      "alpha": "B",
+      "style": ""
+    },
+    {
+      "rect": [
+        35.1,
+        42.0,
+        9.5,
+        8
+      ],
+      "main": "√x",
+      "upper": "x^2",
+      "action": "SQRT",
+      "shift": "SQR",
+      "lower": "C",
+      "alpha": "C",
+      "style": ""
+    },
+    {
+      "rect": [
+        47.8,
+        42.0,
+        9.5,
+        8
+      ],
+      "main": "LOG",
+      "upper": "10^x",
+      "action": "LOG",
+      "shift": "10^X",
+      "lower": "D",
+      "alpha": "D",
+      "style": ""
+    },
+    {
+      "rect": [
+        60.5,
+        42.0,
+        9.5,
+        8
+      ],
+      "main": "LN",
+      "upper": "e^x",
+      "action": "LN",
+      "shift": "EXP",
+      "lower": "E",
+      "alpha": "E",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        54.6,
+        9.5,
+        8
+      ],
+      "main": "x⇄y",
+      "upper": "CLΣ",
+      "action": "X<>Y",
+      "shift": "CLSIGMA",
+      "lower": "F",
+      "alpha": "F",
+      "style": ""
+    },
+    {
+      "rect": [
+        22.4,
+        54.6,
+        9.5,
+        8
+      ],
+      "main": "R↓",
+      "upper": "%",
+      "action": "RDN",
+      "shift": "PERCENT",
+      "lower": "G",
+      "alpha": "G",
+      "style": ""
+    },
+    {
+      "rect": [
+        35.1,
+        54.6,
+        9.5,
+        8
+      ],
+      "main": "SIN",
+      "upper": "SIN^-1",
+      "action": "SIN",
+      "shift": "ASIN",
+      "lower": "H",
+      "alpha": "H",
+      "style": ""
+    },
+    {
+      "rect": [
+        47.8,
+        54.6,
+        9.5,
+        8
+      ],
+      "main": "COS",
+      "upper": "COS^-1",
+      "action": "COS",
+      "shift": "ACOS",
+      "lower": "I",
+      "alpha": "I",
+      "style": ""
+    },
+    {
+      "rect": [
+        60.5,
+        54.6,
+        9.5,
+        8
+      ],
+      "main": "TAN",
+      "upper": "TAN^-1",
+      "action": "TAN",
+      "shift": "ATAN",
+      "lower": "J",
+      "alpha": "J",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        67.2,
+        9.5,
+        8
+      ],
+      "main": "",
+      "upper": "",
+      "action": "SHIFT",
+      "shift": "",
+      "lower": "",
+      "alpha": "",
+      "style": "gold"
+    },
+    {
+      "rect": [
+        22.4,
+        67.2,
+        9.5,
+        8
+      ],
+      "main": "XEQ",
+      "upper": "ASN",
+      "action": "XEQ",
+      "shift": "ASN",
+      "lower": "K",
+      "alpha": "K",
+      "style": ""
+    },
+    {
+      "rect": [
+        35.1,
+        67.2,
+        9.5,
+        8
+      ],
+      "main": "STO",
+      "upper": "LBL",
+      "action": "STO",
+      "shift": "LBL",
+      "lower": "L",
+      "alpha": "L",
+      "style": ""
+    },
+    {
+      "rect": [
+        47.8,
+        67.2,
+        9.5,
+        8
+      ],
+      "main": "RCL",
+      "upper": "GTO",
+      "action": "RCL",
+      "shift": "GTO",
+      "lower": "M",
+      "alpha": "M",
+      "style": ""
+    },
+    {
+      "rect": [
+        60.5,
+        67.2,
+        9.5,
+        8
+      ],
+      "main": "SST",
+      "upper": "BST",
+      "action": "SST",
+      "shift": "BST",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        79.8,
+        22.2,
+        8
+      ],
+      "main": "ENTER ↑",
+      "upper": "CATALOG",
+      "action": "ENTER",
+      "shift": "CATALOG",
+      "lower": "N",
+      "alpha": "N",
+      "style": ""
+    },
+    {
+      "rect": [
+        35.1,
+        79.8,
+        9.5,
+        8
+      ],
+      "main": "CHS",
+      "upper": "ISG",
+      "action": "+/-",
+      "shift": "ISG",
+      "lower": "O",
+      "alpha": "O",
+      "style": ""
+    },
+    {
+      "rect": [
+        47.8,
+        79.8,
+        9.5,
+        8
+      ],
+      "main": "EEX",
+      "upper": "RTN",
+      "action": "EE",
+      "shift": "RTN",
+      "lower": "P",
+      "alpha": "P",
+      "style": ""
+    },
+    {
+      "rect": [
+        60.5,
+        79.8,
+        9.5,
+        8
+      ],
+      "main": "←",
+      "upper": "CLx/A",
+      "action": "BACK",
+      "shift": "CLX",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        92.4,
+        10.8,
+        8
+      ],
+      "main": "−",
+      "upper": "x=y ?",
+      "action": "-",
+      "shift": "X=Y?",
+      "lower": "Q",
+      "alpha": "Q",
+      "style": ""
+    },
+    {
+      "rect": [
+        25.8,
+        92.4,
+        10.8,
+        8
+      ],
+      "main": "7",
+      "upper": "SF",
+      "action": "7",
+      "shift": "SF",
+      "lower": "R",
+      "alpha": "R",
+      "style": ""
+    },
+    {
+      "rect": [
+        41.9,
+        92.4,
+        10.8,
+        8
+      ],
+      "main": "8",
+      "upper": "CF",
+      "action": "8",
+      "shift": "CF",
+      "lower": "S",
+      "alpha": "S",
+      "style": ""
+    },
+    {
+      "rect": [
+        58.0,
+        92.4,
+        10.8,
+        8
+      ],
+      "main": "9",
+      "upper": "FS?",
+      "action": "9",
+      "shift": "FS?",
+      "lower": "T",
+      "alpha": "T",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        105.0,
+        10.8,
+        8
+      ],
+      "main": "+",
+      "upper": "x≤y ?",
+      "action": "+",
+      "shift": "X<=Y?",
+      "lower": "U",
+      "alpha": "U",
+      "style": ""
+    },
+    {
+      "rect": [
+        25.8,
+        105.0,
+        10.8,
+        8
+      ],
+      "main": "4",
+      "upper": "BEEP",
+      "action": "4",
+      "shift": "BEEP",
+      "lower": "V",
+      "alpha": "V",
+      "style": ""
+    },
+    {
+      "rect": [
+        41.9,
+        105.0,
+        10.8,
+        8
+      ],
+      "main": "5",
+      "upper": "P→R",
+      "action": "5",
+      "shift": "P->R",
+      "lower": "W",
+      "alpha": "W",
+      "style": ""
+    },
+    {
+      "rect": [
+        58.0,
+        105.0,
+        10.8,
+        8
+      ],
+      "main": "6",
+      "upper": "R→P",
+      "action": "6",
+      "shift": "R->P",
+      "lower": "X",
+      "alpha": "X",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        117.6,
+        10.8,
+        8
+      ],
+      "main": "×",
+      "upper": "x>y ?",
+      "action": "*",
+      "shift": "X>Y?",
+      "lower": "Y",
+      "alpha": "Y",
+      "style": ""
+    },
+    {
+      "rect": [
+        25.8,
+        117.6,
+        10.8,
+        8
+      ],
+      "main": "1",
+      "upper": "FIX",
+      "action": "1",
+      "shift": "FIX",
+      "lower": "Z",
+      "alpha": "Z",
+      "style": ""
+    },
+    {
+      "rect": [
+        41.9,
+        117.6,
+        10.8,
+        8
+      ],
+      "main": "2",
+      "upper": "SCI",
+      "action": "2",
+      "shift": "SCI",
+      "lower": "=",
+      "alpha": "=",
+      "style": ""
+    },
+    {
+      "rect": [
+        58.0,
+        117.6,
+        10.8,
+        8
+      ],
+      "main": "3",
+      "upper": "ENG",
+      "action": "3",
+      "shift": "ENG",
+      "lower": "?",
+      "alpha": "?",
+      "style": ""
+    },
+    {
+      "rect": [
+        9.7,
+        130.2,
+        10.8,
+        8
+      ],
+      "main": "÷",
+      "upper": "x=0 ?",
+      "action": "/",
+      "shift": "X=0?",
+      "lower": ":",
+      "alpha": ":",
+      "style": ""
+    },
+    {
+      "rect": [
+        25.8,
+        130.2,
+        10.8,
+        8
+      ],
+      "main": "0",
+      "upper": "π",
+      "action": "0",
+      "shift": "PI",
+      "lower": "SPACE",
+      "alpha": " ",
+      "style": ""
+    },
+    {
+      "rect": [
+        41.9,
+        130.2,
+        10.8,
+        8
+      ],
+      "main": "·",
+      "upper": "LAST x",
+      "action": ".",
+      "shift": "LASTX",
+      "lower": ",",
+      "alpha": ",",
+      "style": ""
+    },
+    {
+      "rect": [
+        58.0,
+        130.2,
+        10.8,
+        8
+      ],
+      "main": "R/S",
+      "upper": "VIEW",
+      "action": "RUN",
+      "shift": "VIEW",
+      "lower": "",
+      "alpha": "",
+      "style": ""
+    }
+  ]
+}

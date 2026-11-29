@@ -1,0 +1,23 @@
+Este projeto usa componentes de terceiros:
+
+hp41-core, Copyright (c) 2026 Daniel Senften, licença MIT.
+Origem e alterações locais: vendor/PROVENANCE.md.
+
+Calc-U-59, Copyright (C) 2026 Martin Erzberger, licença GPLv3.
+O núcleo original está em vendor/ti59-core como referência histórica. O aplicativo
+usa o porte Rust em src/tmc0501.rs; a antiga ponte bridge.cpp não é compilada.
+Não usamos Qt, Swift ou a interface Web desse projeto.
+
+As ROMs em assets/roms/ti59 pertencem à Texas Instruments, com registros
+de leitura do Datamath Calculator Museum. Não estão cobertas pela licença
+GPLv3 deste projeto. Veja assets/roms/ti59/NOTICE.md.
+
+O projeto hp12c-emulator-rust, de rkiaer, serviu como referência de arquitetura,
+geometria em milímetros, janela sem moldura e organização dos testes.
+
+HP Nut/LCD: tradução Rust de hp41-nut.js (emulators.org), baseado em Nonpareil, GPL-3.0. Veja vendor/hp41-nut/NOTICE.md.
+
+TI-59: src/tmc0501.rs porta o núcleo Calc-U-59 GPLv3 para Rust. Arquivos C++ preservados somente como referência; não são compilados.
+HP 82143A: src/helios.rs baseado no protocolo de Nonpareil helios.c, Copyright 1995–2023 Eric Smith, GPL-3.0-only.
+
+Diálogos nativos de arquivos: rfd (Rusty File Dialogs), licença MIT.

@@ -1,0 +1,28 @@
+#[test]
+fn generate_cpp_reference_fixture() {
+ unsafe extern "C" { fn ti_reference_snapshot(p:*mut c_void,out:*mut u16)->i32; }
+ let mut ti=TiHardware::default();
+ let mut frames=Vec::new();
+ let sequences:Vec<Vec<u8>>=vec![
+ vec![83,85,84,65,72,95],vec![25,74,73,21,33],vec![25,31,21,71,11,33,91,31,83,11],
+ vec![25,84,42,92,82,25,43,92,82],vec![25,73,72,21,33],
+ vec![25,93,73,22,21,33],vec![25,72,51,92,85,91],
+ (11..=95).filter(|k|k%10>=1&&k%10<=5).collect()];
+ let mut capture=|ti:&mut TiHardware,event:serde_json::Value| {
+  let mut raw=vec![0u16;2400];let n=unsafe{ti_reference_snapshot(ti.ptr.as_ptr(),raw.as_mut_ptr())}as usize;raw.truncate(n);
+  let hash=raw.iter().flat_map(|v|v.to_le_bytes()).fold(0xcbf29ce484222325u64,|h,b|(h^b as u64).wrapping_mul(0x100000001b3));
+  frames.push(serde_json::json!({"event":event,"hash":hash,"control":&raw[..15]}));
+ };
+ capture(&mut ti,serde_json::json!({"steps":0}));
+ for _ in 0..128{unsafe{ti_steps(ti.ptr.as_ptr(),1)};capture(&mut ti,serde_json::json!({"steps":1}));}
+ for seq in sequences { for code in seq {
+  unsafe{ti_key(ti.ptr.as_ptr(),code as i32,1)};capture(&mut ti,serde_json::json!({"key":[code,1]}));
+  for n in [1,7,31,1383]{unsafe{ti_steps(ti.ptr.as_ptr(),n)};capture(&mut ti,serde_json::json!({"steps":n}));}
+  unsafe{ti_key(ti.ptr.as_ptr(),code as i32,0)};capture(&mut ti,serde_json::json!({"key":[code,0]}));
+  for n in [1,31,1390,7000]{unsafe{ti_steps(ti.ptr.as_ptr(),n)};capture(&mut ti,serde_json::json!({"steps":n}));}
+ }}
+ unsafe{ti_printer(ti.ptr.as_ptr(),1)};capture(&mut ti,serde_json::json!({"printer":true}));
+ for code in [25,72,21,94,21,93]{unsafe{ti_key(ti.ptr.as_ptr(),code,1);ti_steps(ti.ptr.as_ptr(),1422);ti_key(ti.ptr.as_ptr(),code,0);ti_steps(ti.ptr.as_ptr(),12000)};capture(&mut ti,serde_json::json!({"tap":[code,1422,12000]}));}
+ std::fs::create_dir_all("tests/fixtures").unwrap();
+ std::fs::write("tests/fixtures/ti59-cpp-trace.json",serde_json::to_vec(&frames).unwrap()).unwrap();
+}

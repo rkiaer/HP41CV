@@ -1,0 +1,22 @@
+[package]
+name = "hp41-core"
+version.workspace = true
+edition = "2021"
+rust-version.workspace = true
+
+[dependencies]
+rust_decimal = { workspace = true, features = ["maths", "serde-with-str"] }
+thiserror = { workspace = true }
+serde = { workspace = true }
+# `.card.json` codec needs serde_json at runtime.
+serde_json = { workspace = true }
+
+[dev-dependencies]
+proptest = "1.11"
+insta = { version = "1.47", features = ["yaml"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+approx = "0.5.1"
+
+[[bench]]
+name = "dispatch_bench"
+harness = false

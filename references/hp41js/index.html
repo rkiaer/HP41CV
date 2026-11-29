@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HP-41C RPN — play online — emulators.org</title>
+<link rel="canonical" href="https://emulators.org/online/hp41c-rpn/">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center}
+  #screen{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges}
+  .emu-note{position:fixed;left:0;right:0;bottom:0;margin:0;padding:6px 10px;font:13px/1.4 system-ui,sans-serif;color:#9fb;background:rgba(0,0,0,.6)}
+  .emu-note a{color:#4ee08a}
+  wasm4-app{width:100%;height:100%}
+</style>
+<link rel="stylesheet" href="/debugger/src/debug.css">
+</head>
+<body>
+  <script>window.EMU_SHELL_META={"title":"HP-41C","slug":"hp41c-rpn","home":"/","logo":"/icon.svg","emulator":"hp41c","back":"/emulator/hp41c/","configs":[{"slug":"hp41c-rpn","emu":"hp41c","emuName":"HP-41C","machine":"hp-41c","machineName":"HP-41C","rom":"","romName":"HP-41C RPN","def":true}],"caps":{"input":"keyboard","debug":true,"audio":false}};</script>
+<canvas id="screen" width="384" height="96"></canvas>
+<script src="/emulator/hp41c/src/hp41-rom.js"></script>
+<script src="/emulator/hp41c/src/hp41-nut.js"></script>
+<script>
+/* boot: build the HP Nut machine, cold-boot it to the 0.0000 RPN display, paint
+   its 12-digit 14-segment LCD, and publish a pausable / instruction-steppable /
+   breakpointed / watchpointed loop to the shared debugger (see hp41c-debug.js). */
+(function(){
+  var EMU='hp41c';
+  var canvas=document.getElementById('screen');
+  var ctx=canvas.getContext('2d');
+  var M=window.HP41Nut(window.HP41_ROM);
+  window.NUT_WORD_READ=function(a){ return M.getUcode(a); };  // full 10-bit words for the decoder
+  var running=false, raf=0, fps=60, BUDGET=6000;
+  var bps=new Set(), wps=new Set(), wpVals={};
+  // shared breakpoint engine (Debugger v2): route each Nut RAM register access to
+  // EmuKit.bp.checkMem across the register's nibbles (chip addr = reg*WSIZE + nibble).
+  function BP(){ return window.EmuKit && EmuKit.bp; }
+  M.memHook=function(reg,acc){ var e=BP(); if(!e||!e.anyMem) return; var base=reg*M.WSIZE; for(var i=0;i<M.WSIZE;i++) e.checkMem(base+i, M.ramPeek(reg,i)&0xf, acc); };
+
+  // ---- 14-segment LCD render ----
+  // segment a..n as unit-cell strokes (bit k = segment k)
+  var SEG=[[0,0,1,0],[1,0,1,.5],[1,.5,1,1],[0,1,1,1],[0,.5,0,1],[0,0,0,.5],
+           [0,.5,.5,.5],[.5,.5,1,.5],[.5,0,.5,.5],[.5,.5,.5,1],
+           [1,0,.5,.5],[0,0,.5,.5],[.5,.5,1,1],[0,1,.5,.5]];
+  var LCD_BG='#b6a595', OFF='rgba(40,44,36,.10)', ON_C='#14170f';
+  var NDIG=12, PAD=10, GAP=6, TOP=20, DH=52;
+  var CW=(canvas.width-2*PAD-(NDIG-1)*GAP)/NDIG;
+  function stroke(x0,y0,seg,lit){
+    ctx.strokeStyle=lit?ON_C:OFF; ctx.lineWidth=lit?3:2.5; ctx.lineCap='round';
+    ctx.beginPath();
+    ctx.moveTo(x0+seg[0]*CW, y0+seg[1]*DH);
+    ctx.lineTo(x0+seg[2]*CW, y0+seg[3]*DH);
+    ctx.stroke();
+  }
+  function dot(x,y,r){ ctx.fillStyle=ON_C; ctx.beginPath(); ctx.arc(x,y,r,0,7); ctx.fill(); }
+  function render(){
+    var seg=M.segments();
+    ctx.fillStyle=LCD_BG; ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(var d=0; d<NDIG; d++){
+      var x0=PAD + d*(CW+GAP), y0=TOP, bits=seg[d]|0;
+      for(var s=0; s<14; s++) stroke(x0,y0,SEG[s], (bits>>s)&1);
+      // punctuation just right of the digit
+      var px=x0+CW+GAP*0.5, py=y0+DH-2;
+      if(bits & (1<<14)){ dot(px,py,3); if(bits&(1<<15)) dot(px-1.6,py+4,3); if(bits&(1<<16)) dot(px,py-11,3); }
+      // annunciator marker under the digit
+      if(bits & (1<<17)){ ctx.fillStyle=ON_C; ctx.fillRect(x0+2,y0+DH+8,CW-4,2.5); }
+    }
+  }
+
+  function snapWatch(){ wpVals={}; wps.forEach(function(a){ wpVals[a]=M.ramPeek((a/M.WSIZE)|0, a%M.WSIZE); }); }
+  function watchHit(){ var hit=false; wps.forEach(function(a){ var nv=M.ramPeek((a/M.WSIZE)|0, a%M.WSIZE); if(nv!==wpVals[a]){ wpVals[a]=nv; hit=true; } }); return hit; }
+
+  function runFrame(){
+    var e=BP();
+    var stops=(bps.size||wps.size)||(e&&(e.anyExec||e.anyReg||e.anyMem));
+    if(!stops){ for(var i=0;i<BUDGET;i++) M.step(); return; }
+    for(var i=0;i<BUDGET;i++){
+      M.step();
+      if(e&&e.pending){ e.pending=null; running=false; return; }
+      if(e&&(e.anyExec||e.anyReg)&&e.checkExec(M.pc&0xffff)){ e.pending=null; running=false; return; }
+      if(bps.size && bps.has(M.pc & 0xffff)){ running=false; return; }
+      if(wps.size && watchHit()){ running=false; return; }
+    }
+  }
+  function loop(){ if(!running) return; runFrame(); render(); if(running) raf=requestAnimationFrame(loop); }
+
+  // ---- cold boot to 0.0000 ----
+  function runToSleep(){ for(var r=0;r<80;r++){ for(var i=0;i<20000;i++){ M.step(); if(!M.awake) return true; } } return false; }
+  function bootTo0000(){
+    M.reset(); M.clearMemory(); M.reset();
+    runToSleep();                                  // -> MEMORY LOST (authentic cold start)
+    M.press(0xc3); runToSleep(); M.release(0xc3);  // back-arrow clears it
+    runToSleep();
+    M.forceDisplayUpdate(); render();
+  }
+
+  // ---- physical keyboard -> Nut hardware keycodes. ESC = ON. ----
+  var PK={'0':0x37,'1':0x36,'2':0x76,'3':0x86,'4':0x35,'5':0x75,'6':0x85,'7':0x34,'8':0x74,'9':0x84,
+    '.':0x77,'+':0x15,'-':0x14,'*':0x16,'x':0x16,'X':0x16,'/':0x17,
+    'Enter':0x13,'Backspace':0xc3,'Delete':0xc3};
+  var heldPK={};
+  function kdown(e){ if(e.metaKey||e.ctrlKey||e.altKey) return; if(e.key==='Escape'){ e.preventDefault(); M.press(0x18); return; } var id=PK[e.key]; if(id===undefined) return; e.preventDefault(); if(heldPK[e.key]) return; heldPK[e.key]=1; M.press(id); }
+  function kup(e){ if(e.key==='Escape'){ M.release(0x18); return; } var id=PK[e.key]; if(id===undefined) return; delete heldPK[e.key]; M.release(id); }
+
+  window.EMU_META={ emulator:EMU, backHref:'/emulator/'+EMU+'/' };
+  window.EMU_BOOT={
+    machine:M,
+    canvas:canvas,
+    press:function(id){ M.press(id); }, release:function(id){ M.release(id); },
+    transport:{
+      pause:function(){ running=false; },
+      resume:function(){ if(!running){ running=true; loop(); } },
+      isPaused:function(){ return !running; },
+      step:function(n){ n=n||1; while(n-->0) runFrame(); render(); },
+      stepInsn:function(n){ n=n||1; while(n-->0) M.step(); M.forceDisplayUpdate(); render(); },
+      reset:function(){ bootTo0000(); },
+      getFramerate:function(){ return fps; },
+      setFramerate:function(hz){ fps=Math.max(1,hz|0); },
+      saveState:function(){ return null; },
+      loadState:function(){},
+      breakpoints:{ has:function(a){return bps.has(a&0xffff);}, toggle:function(a){a&=0xffff; if(bps.has(a))bps.delete(a); else bps.add(a); return bps.has(a);}, list:function(){return Array.from(bps);}, clear:function(){bps.clear();} },
+      watchpoints:{ has:function(a){return wps.has(a);}, toggle:function(a){ if(wps.has(a))wps.delete(a); else wps.add(a); snapWatch(); return wps.has(a);}, list:function(){return Array.from(wps);}, clear:function(){wps.clear();} }
+    }
+  };
+
+  document.addEventListener('keydown',kdown);
+  document.addEventListener('keyup',kup);
+
+  bootTo0000();
+  running=true; loop();
+})();
+</script>
+<!-- shared debug framework -->
+<script src="/debugger/src/kit.js"></script>
+<script src="/debugger/src/breakpoints.js"></script>
+<script src="/debugger/src/theme.js"></script>
+<script src="/debugger/src/icons.js"></script>
+<script src="/debugger/src/wm.js"></script>
+<script src="/debugger/src/cpus/nut.js"></script>
+<script src="/debugger/src/views/registers.js"></script>
+<script src="/debugger/src/views/hex.js"></script>
+<script src="/debugger/src/views/binary.js"></script>
+<script src="/debugger/src/views/disasm.js"></script>
+<script src="/debugger/src/views/tiles.js"></script>
+<script src="/debugger/src/views/gamepad.js"></script>
+<script src="/debugger/src/views/keyboard.js"></script>
+<script src="/debugger/src/settings.js"></script>
+<script src="/debugger/src/views/breakpoints.js"></script>
+<script src="/debugger/src/views/devices.js"></script>
+<script src="/debugger/src/views/joystick.js"></script>
+<script src="/debugger/src/views/mouse.js"></script>
+<script src="/debugger/src/views/paddle.js"></script>
+<script src="/debugger/src/desktop.js"></script>
+<script src="/debugger/src/shell.js"></script>
+<!-- HP-41C machine plug-in (defines the Nut registers, memory, keypad) -->
+<script src="/emulator/hp41c/src/hp41c-debug.js"></script>
+
+</body>
+</html>
+

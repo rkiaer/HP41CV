@@ -1,0 +1,18 @@
+[
+ {"name":"2+3=5","keys":[83,85,84,95],"x":5},
+ {"name":"Precedência algébrica","keys":[83,85,84,65,72,95],"x":14},
+ {"name":"Parênteses","keys":[53,83,85,84,54,65,72,95],"x":20},
+ {"name":"Raiz quadrada","keys":[64,34],"x":3},
+ {"name":"Quadrado","keys":[72,33],"x":16},
+ {"name":"Recíproco","keys":[72,35],"x":0.25},
+ {"name":"Potência","keys":[83,45,84,95],"x":8},
+ {"name":"Seno pela tecla 2nd x²","keys":[84,92,21,33],"x":0.5},
+ {"name":"Cosseno pela tecla 2nd raiz","keys":[74,92,21,34],"x":0.5},
+ {"name":"Tangente pela tecla 2nd recíproco","keys":[72,73,21,35],"x":1},
+ {"name":"Log decimal pela tecla 2nd ln","keys":[82,92,92,21,23],"x":2},
+ {"name":"Inversão de sinal","keys":[73,94],"x":-5},
+ {"name":"Memória STO/RCL 01","keys":[72,83,42,92,82,25,43,92,82],"x":42},
+ {"name":"Soma na memória","keys":[82,92,42,92,82,83,44,92,82,43,92,82],"x":12},
+ {"name":"Constante pi","keys":[21,84],"x":3.1415927,"tolerance":1e-7},
+ {"name":"Exp natural por INV ln","keys":[92,22,23],"x":1}
+]

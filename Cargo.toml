@@ -1,0 +1,37 @@
+[package]
+name = "calculadoras-classicas"
+version = "0.1.0"
+edition = "2021"
+autobins = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "HP41CV"
+path = "src/bin/hp41cv.rs"
+
+[[bin]]
+name = "TI59"
+path = "src/bin/ti59.rs"
+
+[dependencies]
+eframe = { version = "0.29.1", default-features = false, features = ["default_fonts", "glow", "persistence"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hp41-core = { path = "vendor/hp41-core" }
+webbrowser = "=1.2.7"
+rfd = { version = "0.15", default-features = false }
+
+[workspace]
+members = ["vendor/hp41-core"]
+
+[workspace.package]
+version = "4.3.0"
+rust-version = "1.88"
+
+[workspace.dependencies]
+rust_decimal = "1.42"
+thiserror = "2.0"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

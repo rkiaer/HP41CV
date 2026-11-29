@@ -1,0 +1,22 @@
+fn main() {
+    let base = "vendor/ti59-core";
+    let mut build = cc::Build::new();
+    build
+        .cpp(true)
+        .std("c++17")
+        .include(base)
+        .warnings(false)
+        .define("_CRT_SECURE_NO_WARNINGS", None);
+    for name in [
+        "RAM.cpp",
+        "ROM.cpp",
+        "TMC0501.cpp",
+        "TI59Machine.cpp",
+        "bridge.cpp",
+    ] {
+        let path = format!("{base}/{name}");
+        println!("cargo:rerun-if-changed={path}");
+        build.file(path);
+    }
+    build.compile("ti59_hardware");
+}
