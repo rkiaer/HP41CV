@@ -116,3 +116,27 @@ As ROMs estão incorporadas aos executáveis. Consulte `NOTICE`,
 Os manuais HTML são gerados por `python scripts/build_manuals.py` a partir das
 skins vetoriais e dos textos desse script. Depois de regenerar, compile os
 executáveis para incorporar a versão nova. O mapa não envia teclas ao emulador.
+
+## Publicar uma nova versão
+
+O [GitHub Actions](https://github.com/rkiaer/HP41CV/actions/workflows/release.yml)
+roda os testes no Windows, regenera os manuais, compila os dois executáveis e
+publica uma release quando uma tag no formato `vX.Y.Z` é enviada ao GitHub.
+O pacote contém ZIP, executáveis, manuais e hashes SHA-256. A publicação só ocorre
+depois que os testes, a compilação e a verificação dos arquivos passam.
+
+Depois de enviar as alterações para `main`, por exemplo:
+
+```powershell
+git tag -a v0.1.1 -m "Versão 0.1.1"
+git push origin v0.1.1
+```
+
+A tag deve apontar para um commit que contenha o workflow. Para escrever notas
+próprias, inclua `docs/releases/v0.1.1.md` antes de criar a tag; sem esse arquivo,
+o fluxo gera as instruções de download automaticamente. Uma release já publicada
+é preservada: para substituir uma versão, crie outra tag.
+
+O botão **Run workflow** na página do Actions permite testar a compilação e obter
+o pacote como artefato, sem publicar uma release. Não é necessário cadastrar
+um token pessoal: a publicação usa o `GITHUB_TOKEN` fornecido pelo GitHub.

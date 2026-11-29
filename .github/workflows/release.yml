@@ -1,0 +1,161 @@
+name: Windows — testes e release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Testar e compilar Windows x64
+    runs-on: windows-2022
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Obter o código da tag
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Definir a versão
+        id: version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if ($env:EVENT_NAME -eq 'push') {
+            if ($env:REF_TYPE -ne 'tag' -or $env:REF_NAME -notmatch '^v\d+\.\d+\.\d+$') {
+              throw 'A tag deve ter o formato v1.2.3.'
+            }
+            $version = $env:REF_NAME.Substring(1)
+          } else {
+            $manifest = Get-Content Cargo.toml -Raw
+            if ($manifest -notmatch '(?m)^version = "(\d+\.\d+\.\d+)"') {
+              throw 'Versão do pacote não encontrada.'
+            }
+            $version = $Matches[1]
+          }
+          "value=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Preparar Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+
+      - name: Preparar Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao instalar Rust.' }
+          rustup default stable
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao selecionar Rust.' }
+          rustc --version
+          cargo --version
+
+      - name: Gerar os manuais offline
+        run: |
+          python scripts/build_manuals.py
+          if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar os manuais.' }
+
+      - name: Rodar os testes de fidelidade e integração
+        run: |
+          cargo test --locked -p calculadoras-classicas --tests
+          if ($LASTEXITCODE -ne 0) { throw 'Os testes falharam.' }
+
+      - name: Compilar as duas calculadoras
+        run: |
+          cargo build --locked --release --bins -p calculadoras-classicas
+          if ($LASTEXITCODE -ne 0) { throw 'A compilação falhou.' }
+
+      - name: Empacotar e verificar os downloads
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.value }}
+        run: |
+          ./scripts/package_release.ps1 -Version $env:RELEASE_VERSION
+          python scripts/verify_release.py $env:RELEASE_VERSION
+          if ($LASTEXITCODE -ne 0) { throw 'O pacote não passou na verificação.' }
+          $output = ".tools/releases/v$env:RELEASE_VERSION"
+          $notes = "docs/releases/v$env:RELEASE_VERSION.md"
+          if (Test-Path -LiteralPath $notes) {
+            Copy-Item -LiteralPath $notes -Destination "$output/RELEASE-NOTES.md"
+          } else {
+            @"
+          HP-41CV e TI-59 v$env:RELEASE_VERSION para Windows de 64 bits.
+
+          Baixe HP41CV-TI59-v$env:RELEASE_VERSION-windows-x64.zip, extraia todos os arquivos
+          em uma pasta com permissão de escrita e abra HP41CV.exe ou TI59.exe.
+          Não é necessário instalar Rust nem compilar. F1 abre o manual integrado.
+
+          Inclui os dois executáveis, manuais offline em português, instruções dos módulos,
+          programas de exemplo e licenças. Executáveis e manuais também estão anexados separadamente.
+          SHA256SUMS.txt permite conferir a integridade dos downloads.
+
+          Os testes do pacote principal, a compilação e a verificação do ZIP passaram no GitHub Actions.
+          Código-fonte: https://github.com/$env:GITHUB_REPOSITORY/tree/v$env:RELEASE_VERSION
+          "@ | Set-Content -LiteralPath "$output/RELEASE-NOTES.md" -Encoding utf8
+          }
+
+      - name: Guardar o pacote verificado
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: windows-x64
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 14
+          path: |
+            .tools/releases/v${{ steps.version.outputs.value }}/HP41CV-TI59-*-windows-x64.zip
+            .tools/releases/v${{ steps.version.outputs.value }}/HP41CV.exe
+            .tools/releases/v${{ steps.version.outputs.value }}/TI59.exe
+            .tools/releases/v${{ steps.version.outputs.value }}/HP41CV.html
+            .tools/releases/v${{ steps.version.outputs.value }}/TI59.html
+            .tools/releases/v${{ steps.version.outputs.value }}/SHA256SUMS.txt
+            .tools/releases/v${{ steps.version.outputs.value }}/RELEASE-NOTES.md
+
+  publish:
+    name: Publicar a release
+    needs: build
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar o pacote testado
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: windows-x64
+          path: release
+
+      - name: Conferir hashes e publicar
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          cd release
+          sha256sum --check SHA256SUMS.txt
+          assets=(HP41CV-TI59-*-windows-x64.zip HP41CV.exe TI59.exe HP41CV.html TI59.html SHA256SUMS.txt)
+          if gh release view "$RELEASE_TAG" --json isDraft > existing.json 2>/dev/null; then
+            if ! jq -e '.isDraft == true' existing.json > /dev/null; then
+              echo 'Esta tag já tem uma release publicada. Crie uma nova tag para outra versão.' >&2
+              exit 1
+            fi
+            gh release upload "$RELEASE_TAG" "${assets[@]}" --clobber
+            gh release edit "$RELEASE_TAG" --notes-file RELEASE-NOTES.md
+          else
+            gh release create "$RELEASE_TAG" "${assets[@]}" --verify-tag --draft \
+              --title "HP-41CV e TI-59 $RELEASE_TAG — Windows x64" --notes-file RELEASE-NOTES.md
+          fi
+          gh release edit "$RELEASE_TAG" --draft=false --latest
