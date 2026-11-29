@@ -1,5 +1,13 @@
 # HP-41CV e TI-59
 
+<table>
+  <tr><th>HP-41CV</th><th>TI-59</th></tr>
+  <tr>
+    <td align="center"><img src="docs/images/hp41cv.jpg" alt="HP-41CV em execução, com gabinete vetorial, visor LCD e teclas nas posições originais" width="310"></td>
+    <td align="center"><img src="docs/images/ti59.jpg" alt="TI-59 em execução, com gabinete vetorial, visor vermelho e teclas nas posições originais" width="310"></td>
+  </tr>
+</table>
+
 Dois programas independentes para Windows: `HP41CV.exe` e `TI59.exe`.
 Cada calculadora tem uma única janela: gabinete vetorial e painéis acoplados de
 programas, registradores e impressora. O gabinete mantém sua escala. Recolhendo
@@ -8,6 +16,34 @@ os painéis, a janela volta ao contorno da calculadora. Não há fotografias.
 A HP executa a ROM GFF em um processador Nut implementado em Rust. A TI executa
 as ROMs de sistema e Master Library no núcleo TMC0501 portado do Calc-U-59 para Rust, sem FFI nem compilação de C++. As funções e a programação são executadas
 pelo firmware, a partir das posições físicas das teclas.
+
+## Exemplos em tela
+
+As imagens são capturas dos aplicativos em execução. Os gabinetes são desenhados
+em Rust; não são fotografias das calculadoras.
+
+### HP-41CV: programação, registradores e impressão
+
+![HP-41CV com listagem de um programa ENTER e multiplicação, pilha de registradores e impressora HP 82143A](docs/images/hp41cv-paineis.jpg)
+
+A listagem mostra uma rotina de quadrado com `ENTER↑` e `×`, gravada pelas teclas.
+À direita estão a pilha e a impressora HP 82143A, com uma impressão do valor 6.
+Os painéis fazem parte da janela da calculadora. F2, F3 e F4 permitem recolhê-los.
+
+### TI-59: executar um programa pelas teclas originais
+
+![TI-59 após calcular o quadrado de 2, com resultado 4, listagem, registradores e painel da impressora PC-100C](docs/images/ti59-paineis.jpg)
+
+Para reproduzir em uma sessão com a memória de programas vazia:
+
+1. Pressione `LRN`, `x²`, `R/S`, `LRN` para gravar o programa.
+2. Pressione `RST`, digite `2` e pressione `R/S`.
+3. O visor apresenta `4`. F4 mostra os passos `000 x²` e `001 R/S`.
+
+Clique em um passo da listagem para marcar um ponto de parada. A execução pausa
+antes dele, permitindo inspecionar os registradores com F2 ou avançar uma instrução.
+Há também [programas de exemplo para carregar](examples/programas/README.md)
+e os manuais integrados, acessíveis por F1, com instruções dos módulos.
 
 ## Usar
 
