@@ -9,6 +9,10 @@
 </table>
 
 Dois programas independentes para Windows: `HP41CV.exe` e `TI59.exe`.
+Baixe o [pacote pronto para Windows de 64 bits](https://github.com/rkiaer/HP41CV/releases/latest).
+Extraia o ZIP em uma pasta com permissão de escrita e abra a calculadora desejada.
+O pacote inclui os dois executáveis e os manuais; não é necessário instalar Rust nem compilar.
+
 Cada calculadora tem uma única janela: gabinete vetorial e painéis acoplados de
 programas, registradores e impressora. O gabinete mantém sua escala. Recolhendo
 os painéis, a janela volta ao contorno da calculadora. Não há fotografias.
